@@ -18,7 +18,9 @@ OpenTelemetry::SDK.configure do |c|
   c.resource = OpenTelemetry::SDK::Resources::Resource.create({
     "service.namespace" => "xivauth",
     "service.instance.id" => ENV["RAILWAY_REPLICA_ID"].presence || Socket.gethostname,
-    "deployment.environment.name" => EnvironmentInfo.environment.to_s.downcase
+    "deployment.environment.name" => EnvironmentInfo.environment.to_s.downcase,
+    "host.name" => Socket.gethostname,
+    "process.pid" => Process.pid
   })
   c.use_all
 
