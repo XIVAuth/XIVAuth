@@ -9,8 +9,8 @@ gem "rails", "~> 8.1.0"
 # Core systems
 gem "msgpack", "~> 1.8"
 gem "pg", "~> 1.5"
-gem "puma", "~> 8.0"
-gem "redis", "~> 6.0"
+gem "puma", "~> 8.1"
+gem "redis", "~> 6.1"
 
 # Platform-specific
 gem "tzinfo-data", platforms: %i[windows jruby]
@@ -25,10 +25,10 @@ gem "turbo-rails"
 gem "gon", "~> 8.0"
 
 # Asset management
-gem "aws-sdk-s3", "~> 1.228", require: false
-gem "image_processing", "~> 2.0"
+gem "aws-sdk-s3", "~> 1.245", require: false
+gem "image_processing", "~> 2.2"
 gem "ruby-vips", "~> 2.0"
-gem "shrine", "~> 3.9"
+gem "shrine", "~> 3.11"
 
 # JSON API
 gem "jbuilder"
@@ -68,7 +68,7 @@ gem "omniauth-twitch", "~> 1.2"
 gem "omniauth_openid_connect", "~> 0.8"
 
 # Outbound OAuth2
-gem "doorkeeper", "~> 5.9.0"
+gem "doorkeeper", "~> 5.9.10"
 gem "doorkeeper-device_authorization_grant",
     github: "XIVAuth/doorkeeper-device_authorization_grant",
     ref: "f84062469900890461b1f03d9c37960236413321"
@@ -79,7 +79,7 @@ gem "flipper-active_record", "~> 1.3"
 gem "flipper-ui", "~> 1.3"
 
 # Internal security
-gem "jwt", "~> 3.0"
+gem "jwt", "~> 3.3"
 gem "jwt-eddsa", "~> 1.0"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "rails_cloudflare_turnstile", "~> 0.4"
@@ -91,7 +91,7 @@ gem "certificate_authority", "~> 1.1"
 gem "faraday", "~> 2.9"
 
 # Better logging
-gem "rails_semantic_logger", "~> 5.1"
+gem "rails_semantic_logger", "~> 5.3"
 
 # Observability (Sentry) - temp for now
 gem "sentry-rails", "~> 7.0"
@@ -113,7 +113,7 @@ gem "rexml", "~> 3.4.2"
 # Helpers
 gem "browser", "~> 6.0"
 gem "meta-tags", "~> 2.23"
-gem "pagy", "~> 43.6"
+gem "pagy", "~> 43.8"
 gem "search_cop", "~> 1.4"
 gem "store_model", "~> 4.6"
 
