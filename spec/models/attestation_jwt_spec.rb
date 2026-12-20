@@ -24,6 +24,28 @@ RSpec.describe AttestationJwt do
       expect(jwt.header["jku"]).to eq("#{ENV.fetch('APP_URL', 'https://xivauth.net')}/api/v1/jwt/jwks")
     end
 
+    it "matches the algorithm name case-insensitively" do
+      hmac_key
+      expect(described_class.new(algorithm: "hs256").algorithm).to eq("HS256")
+      expect(described_class.new(algorithm: "eddsa").algorithm).to eq("EdDSA")
+    end
+
+    it "ignores separators in the algorithm name" do
+      hmac_key
+      expect(described_class.new(algorithm: "hs_256").algorithm).to eq("HS256")
+    end
+
+    it "accepts ML-DSA names without dashes" do
+      skip "ML-DSA is not supported by this OpenSSL" unless JwtSigningKeys::MLDSA.supported?
+
+      JwtSigningKeys::MLDSA.create!(name: "mldsa_test_key", enabled: true)
+      expect(described_class.new(algorithm: "mldsa65").algorithm).to eq("ML-DSA-65")
+    end
+
+    it "leaves unknown algorithm names unchanged" do
+      expect(described_class.new(algorithm: "nope").algorithm).to eq("nope")
+    end
+
     it "allows custom algorithm to be set" do
       hmac_key # Ensure HMAC key exists
 

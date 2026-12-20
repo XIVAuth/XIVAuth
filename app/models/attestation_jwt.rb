@@ -3,7 +3,7 @@ class AttestationJwt
   include ActiveModel::Validations
 
   # Attributes for validation and access
-  attr_accessor :algorithm
+  attr_reader :algorithm
 
   # Custom error for signed tokens
   class SignedTokenError < StandardError; end
@@ -39,6 +39,10 @@ class AttestationJwt
     end
 
     set_default_parameters
+  end
+
+  def algorithm=(value)
+    @algorithm = JwtSigningKey.canonical_algorithm(value)
   end
 
   # Set the default algorithm and signing key when creating a new JWT

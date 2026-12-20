@@ -52,6 +52,23 @@ class JwtSigningKey < ApplicationRecord
     JWT::JWK::Set.new(jwk_set)
   end
 
+  # Maps an algorithm name to the spelling that active keys use. Case and "-", "_" or space separators are
+  # ignored ("eddsa" becomes "EdDSA", "mldsa65" becomes "ML-DSA-65"). Unknown names come back unchanged, so the
+  # normal validation rejects them.
+  def self.canonical_algorithm(name)
+    return name unless name.is_a?(String)
+
+    known = active.flat_map(&:supported_algorithms).uniq
+    known.find { |alg| alg.casecmp?(name) } ||
+      known.find { |alg| loose_algorithm_name(alg) == loose_algorithm_name(name) } ||
+      name
+  end
+
+  def self.loose_algorithm_name(name)
+    name.downcase.delete("-_ ")
+  end
+  private_class_method :loose_algorithm_name
+
   def self.preferred_key_for_algorithm(algorithm_name)
     alg_type = JWT::JWA.find(algorithm_name).class
     case alg_type.to_s
