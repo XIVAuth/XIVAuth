@@ -14,13 +14,13 @@ class OtelLogAppender < SemanticLogger::Appender::OpenTelemetry
   }.freeze
 
   def log(log)
-    @logger.on_emit(
+    @open_telemetry_logger.on_emit(
       severity_text: log.level.to_s.upcase,
       severity_number: SEVERITY.fetch(log.level, OpenTelemetry::Logs::SeverityNumber::SEVERITY_NUMBER_UNSPECIFIED),
       timestamp: log.time,
       body: SemanticLogger::Utils.encode_utf8(log.message || log.exception&.message || ""),
       attributes: SemanticLogger::Utils.encode_utf8(attributes_for(log)),
-      context: (log.context && log.context[:open_telemetry]) || OpenTelemetry::Context.current
+      context: log.captured(:open_telemetry) || OpenTelemetry::Context.current
     )
     true
   end
