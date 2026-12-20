@@ -15,3 +15,9 @@
     }
   }
 }
+
+// Site announcements can sit over a hero image. Blur it so the text stays readable.
+.announcement-banner {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}

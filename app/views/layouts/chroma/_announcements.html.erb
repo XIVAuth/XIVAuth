@@ -1,0 +1,7 @@
+<% current_announcements.each do |announcement| %>
+  <%# Turbo keeps permanent elements as they are, so a dismissed banner stays hidden after a page morph. %>
+  <div id="announcement-<%= announcement.id %>" data-turbo-permanent
+       data-controller="announcements--dismiss" data-announcements--dismiss-id-value="<%= announcement.id %>">
+    <%= render 'layouts/chroma/announcement_banner', announcement: announcement %>
+  </div>
+<% end %>

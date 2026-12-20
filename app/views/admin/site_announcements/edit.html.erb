@@ -1,0 +1,8 @@
+<% set_meta_tags title: "Edit Announcement" %>
+<% content_for(:page_header) { tag.h1("Edit Announcement") } %>
+
+<div class="card">
+  <div class="card-body">
+    <%= render 'form', announcement: @announcement, url: admin_site_announcement_path(@announcement) %>
+  </div>
+</div>

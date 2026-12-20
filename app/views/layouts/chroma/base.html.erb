@@ -16,6 +16,8 @@
     <div class="position-relative">
       <%= render 'layouts/chroma/navigation/topbar' %>
     </div>
+    <%# Pages with a hero render the banner inside it, so the hero image extends behind the banner. %>
+    <%= render 'layouts/chroma/announcements' unless content_for? :announcements_in_hero %>
     <%= content_for?(:base_content) ? yield(:base_content) : yield %>
 
     <div class="container mt-auto">

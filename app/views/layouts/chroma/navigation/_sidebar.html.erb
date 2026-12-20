@@ -92,7 +92,14 @@
                 <i class="bi bi-menu-app"></i>
                 <span class="item-name">Client Apps</span>
               <% end %>
-              </ul>
+            </li>
+            <li class="nav-item">
+              <%= link_to admin_site_announcements_path, class: 'nav-link' do %>
+                <i class="bi bi-megaphone"></i>
+                <span class="item-name">Announcements</span>
+              <% end %>
+            </li>
+          </ul>
         </li>
         <li class="nav-item">
           <a class="nav-link collapsed" data-bs-toggle="collapse" href="#adminInternals" role="button">

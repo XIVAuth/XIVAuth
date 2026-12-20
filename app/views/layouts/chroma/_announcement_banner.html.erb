@@ -1,0 +1,11 @@
+<% style = announcement_style(announcement) %>
+<div class="alert <%= style[:alert_class] %> announcement-banner d-flex align-items-start gap-2 rounded-0 py-2 px-3 mb-0" role="alert">
+  <i class="bi <%= style[:icon] %>"></i>
+  <div class="flex-grow-1">
+    <strong><%= announcement.title %></strong>
+    <div><%= announcement_body(announcement) %></div>
+  </div>
+  <% if announcement.dismissible? %>
+    <button type="button" class="btn-close" aria-label="Dismiss" data-action="announcements--dismiss#dismiss"></button>
+  <% end %>
+</div>

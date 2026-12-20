@@ -1,0 +1,65 @@
+<%= form_with model: announcement, url: url, scope: :site_announcement do |f| %>
+  <% if announcement.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% announcement.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :title, class: "form-label" %>
+    <%= f.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :body, "Body (HTML)", class: "form-label" %>
+    <%= f.text_area :body, class: "form-control font-monospace", rows: 5, required: true %>
+    <div class="form-text">
+      Allowed tags: <%= SiteAnnouncementsHelper::ALLOWED_TAGS.join(", ") %>. Other markup is removed.
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :severity, class: "form-label" %>
+      <%= f.select :severity, SiteAnnouncement::SEVERITIES.map { |s| [s.humanize, s] }, {},
+                   class: "form-control form-select" %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= f.label :audience, class: "form-label" %>
+      <%= f.select :audience, SiteAnnouncement::AUDIENCES.map { |a| [a.humanize, a] }, {},
+                   class: "form-control form-select" %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :start_date, class: "form-label" %>
+      <%= f.datetime_local_field :start_date, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= f.label :end_date, "End date (optional)", class: "form-label" %>
+      <%= f.datetime_local_field :end_date, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="form-check mb-2">
+    <%= f.check_box :dismissible, class: "form-check-input" %>
+    <%= f.label :dismissible, "Users can dismiss this announcement", class: "form-check-label" %>
+  </div>
+  <div class="form-check mb-3">
+    <%= f.check_box :published, class: "form-check-input" %>
+    <%= f.label :published, "Published (unpublished announcements are drafts)", class: "form-check-label" %>
+  </div>
+
+  <%= f.submit class: "btn btn-primary" %>
+  <%= link_to "Cancel", admin_site_announcements_path, class: "btn btn-secondary-outline" %>
+<% end %>
+
+<% if announcement.title.present? && announcement.body.present? && announcement.errors.empty? %>
+  <h5 class="mt-4">Preview</h5>
+  <%= render 'layouts/chroma/announcement_banner', announcement: announcement %>
+<% end %>

@@ -112,6 +112,7 @@ path: "cas"
 
       resources :client_applications, controller: "client_applications"
       resources :jwt_keys, controller: "jwt_keys", only: %i[index show], param: :name
+      resources :site_announcements, controller: "site_announcements", path: "announcements", except: :show
 
       mount Sidekiq::Web => "/sidekiq"
       mount Flipper::UI.app(Flipper) => "/flipper"

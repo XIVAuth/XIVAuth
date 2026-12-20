@@ -6,22 +6,26 @@
   <%= stylesheet_link_tag "special/marketing" %>
 <% end %>
 
-<section id="hero" class="py-5 px-lg-4 header-img">
-  <div class="container py-5">
-    <div class="row align-items-center g-5">
-      <div class="col-12 col-lg-8">
-        <h1 class="display-4 fw-bold mb-3">Hello, XIVAuth.</h1>
-        <p class="lead mb-4">
-          XIVAuth is the last Lodestone code you'll ever need. Sign in to many services across the FINAL FANTASY XIV
-          ecosystem with a single account.
-        </p>
-        <div class="d-flex flex-wrap gap-3">
-          <% if user_signed_in? %>
-            <%= link_to "Manage My Characters", character_registrations_path, class: "btn btn-primary btn-lg" %>
-          <% else %>
-            <%= link_to "Create your account", new_user_registration_path, class: "btn btn-primary btn-lg" %>
-            <%= link_to "Log in", new_user_session_path, class: "btn btn-outline-secondary btn-lg" %>
-          <% end %>
+<% content_for :announcements_in_hero, true %>
+<section id="hero" class="header-img">
+  <%= render 'layouts/chroma/announcements' %>
+  <div class="py-5 px-lg-4">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-8">
+          <h1 class="display-4 fw-bold mb-3">Hello, XIVAuth.</h1>
+          <p class="lead mb-4">
+            XIVAuth is the last Lodestone code you'll ever need. Sign in to many services across the FINAL FANTASY XIV
+            ecosystem with a single account.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <% if user_signed_in? %>
+              <%= link_to "Manage My Characters", character_registrations_path, class: "btn btn-primary btn-lg" %>
+            <% else %>
+              <%= link_to "Create your account", new_user_registration_path, class: "btn btn-primary btn-lg" %>
+              <%= link_to "Log in", new_user_session_path, class: "btn btn-outline-secondary btn-lg" %>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>

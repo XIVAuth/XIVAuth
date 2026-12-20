@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   before_action :update_session_metadata, prepend: true
 
   helper PrideHelper
+  helper SiteAnnouncementsHelper
 
   def current_ability
     @current_ability ||= Abilities::UserAbility.new(current_user)

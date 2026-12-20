@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_11_041758) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -272,13 +272,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_11_041758) do
   end
 
   create_table "site_announcements", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|
-    t.text "body"
+    t.text "body", null: false
     t.datetime "created_at", null: false
     t.datetime "end_date"
-    t.datetime "start_date"
-    t.text "title"
-    t.text "type"
+    t.datetime "start_date", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.text "title", null: false
+    t.text "severity", default: "info", null: false
     t.datetime "updated_at", null: false
+    t.string "audience", default: "all", null: false
+    t.boolean "dismissible", default: true, null: false
+    t.boolean "published", default: false, null: false
   end
 
   create_table "team_invite_links", id: :uuid, default: -> { "uuidv7()" }, force: :cascade do |t|

@@ -1,0 +1,62 @@
+<% set_meta_tags title: "Announcements" %>
+
+<% content_for(:page_header) do %>
+  <div class="d-flex justify-content-between align-items-center">
+    <h1>Site Announcements</h1>
+    <%= link_to new_admin_site_announcement_path, class: "btn btn-primary" do %>
+      <i class="bi bi-plus-lg"></i> New Announcement
+    <% end %>
+  </div>
+<% end %>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-responsive table-hover">
+          <thead>
+          <tr>
+            <th></th>
+            <th scope="col">Title</th>
+            <th scope="col">Severity</th>
+            <th scope="col">Audience</th>
+            <th scope="col">Starts</th>
+            <th scope="col">Ends</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody>
+          <% @announcements.each do |announcement| %>
+            <tr>
+              <td>
+                <% if !announcement.published? %>
+                  <span class="badge bg-secondary">Draft</span>
+                <% elsif announcement.end_date.present? && announcement.end_date <= Time.current %>
+                  <span class="badge bg-dark">Expired</span>
+                <% elsif announcement.start_date > Time.current %>
+                  <span class="badge bg-info">Scheduled</span>
+                <% else %>
+                  <span class="badge bg-success">Live</span>
+                <% end %>
+              </td>
+              <td><%= link_to announcement.title, edit_admin_site_announcement_path(announcement) %></td>
+              <td><%= announcement.severity %></td>
+              <td><%= announcement.audience.humanize %></td>
+              <td><%= l announcement.start_date, format: :short %></td>
+              <td><%= announcement.end_date ? l(announcement.end_date, format: :short) : "-" %></td>
+              <td class="text-end">
+                <%= button_to admin_site_announcement_path(announcement), method: :delete,
+                              class: "btn btn-sm btn-outline-danger",
+                              form: { data: { turbo_confirm: "Delete this announcement?" } } do %>
+                  <i class="bi bi-trash"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+          </tbody>
+        </table>
+        <%== @pagy.series_nav(:bootstrap) %>
+      </div>
+    </div>
+  </div>
+</div>

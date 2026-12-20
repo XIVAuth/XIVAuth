@@ -1,5 +1,5 @@
 class Api::V1::JwtController < Api::V1::ApiController
-  skip_before_action :doorkeeper_authorize!, only: %i[jwks]
+  skip_before_action :doorkeeper_authorize!#, only: %i[jwks]
 
   def dummy_jwt
     expiry_time = (request.query_parameters[:ttl] || 300).to_i

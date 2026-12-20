@@ -1,16 +1,21 @@
+# SemanticLogger 6 keeps the named tags as a frozen list and never changes it in place.
+# Every write here stores a new frozen list for the same reason.
 module LogContext
-  def self.add(**args)
-    idx, existing = self.find_mdc
+  TAGS_KEY = :semantic_logger_named_tags
 
-    if idx.present?
-      Thread.current[:semantic_logger_named_tags][idx][:_mdc] = existing.deep_merge(args.deep_symbolize_keys)
-    else
-      (Thread.current[:semantic_logger_named_tags] ||= []) << { _mdc: args.deep_symbolize_keys }
-    end
+  def self.add(**args)
+    tags = Thread.current[TAGS_KEY] || []
+    idx, existing = self.find_mdc
+    merged = { _mdc: existing.deep_merge(args.deep_symbolize_keys) }
+
+    Thread.current[TAGS_KEY] = (idx.present? ? tags.dup.tap { |list| list[idx] = merged } : tags + [merged]).freeze
   end
 
   def self.clear
-    Thread.current[:semantic_logger_named_tags]&.delete_if { |t| t.key?(:_mdc) }
+    tags = Thread.current[TAGS_KEY]
+    return if tags.nil?
+
+    Thread.current[TAGS_KEY] = tags.reject { |t| t.key?(:_mdc) }.freeze
   end
 
   def self.get
@@ -20,7 +25,7 @@ module LogContext
   end
 
   def self.find_mdc
-    tags = Thread.current[:semantic_logger_named_tags] || []
+    tags = Thread.current[TAGS_KEY] || []
     idx = tags.find_index { |t| t[:_mdc].present? }
 
     [idx, idx.present? ? tags[idx][:_mdc] : { }]
