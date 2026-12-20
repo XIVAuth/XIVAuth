@@ -32,6 +32,12 @@ class JwtSigningKey < ApplicationRecord
     raise NoMethodError, "Must be implemented by subclass"
   end
 
+  # Whether this key can be loaded and used on this system. Subclasses that
+  # depend on optional crypto support override this.
+  def usable?
+    true
+  end
+
   def expired?
     expires_at.present? && expires_at <= Time.current
   end
@@ -41,7 +47,7 @@ class JwtSigningKey < ApplicationRecord
   end
 
   def self.jwks
-    jwk_set = active.map(&:jwk)
+    jwk_set = active.select(&:usable?).map(&:jwk)
 
     JWT::JWK::Set.new(jwk_set)
   end
@@ -57,6 +63,8 @@ class JwtSigningKey < ApplicationRecord
       JwtSigningKeys::HMAC.active.order(id: :desc).first
     when "JWT::JWA::Ecdsa"
       JwtSigningKeys::ECDSA.preferred_key_for_algorithm(algorithm_name)
+    when "JWT::JWA::MlDsa"
+      JwtSigningKeys::MLDSA.preferred_key_for_algorithm(algorithm_name)
     end
   end
 

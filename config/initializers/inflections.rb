@@ -20,6 +20,7 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym "RSA"
   inflect.acronym "HMAC"
   inflect.acronym "ECDSA"
+  inflect.acronym "MLDSA"
   inflect.acronym "PKI"
   inflect.acronym "OID"
 end

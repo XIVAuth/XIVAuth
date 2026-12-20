@@ -80,7 +80,7 @@ gem "flipper-ui", "~> 1.3"
 
 # Internal security
 gem "jwt", "~> 3.0"
-gem "jwt-eddsa", "~> 1.0"
+gem "jwt-eddsa", "~> 2.0"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "rails_cloudflare_turnstile", "~> 0.4"
 
@@ -91,7 +91,7 @@ gem "certificate_authority", "~> 1.1"
 gem "faraday", "~> 2.9"
 
 # Better logging
-gem "rails_semantic_logger", "~> 5.1"
+gem "rails_semantic_logger", "~> 6.0"
 
 # Observability (Sentry) - temp for now
 gem "sentry-rails", "~> 7.0"
@@ -119,7 +119,7 @@ gem "store_model", "~> 4.6"
 
 group :production do
   # Handle Cloudflare IPs in our X-Forwarded-For chain
-  gem "cloudflare-rails", "~> 7.0"
+  gem "cloudflare-rails", "~> 8.0"
 end
 
 group :development, :test do
