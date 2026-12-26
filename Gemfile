@@ -25,7 +25,7 @@ gem "turbo-rails"
 gem "gon", "~> 8.0"
 
 # Asset management
-gem "aws-sdk-s3", "~> 1.228", require: false
+gem "aws-sdk-s3", "~> 1.250", require: false
 gem "image_processing", "~> 2.0"
 gem "ruby-vips", "~> 2.0"
 gem "shrine", "~> 3.9"
@@ -88,7 +88,7 @@ gem "rails_cloudflare_turnstile", "~> 0.4"
 gem "certificate_authority", "~> 1.1"
 
 # HTTP Requests
-gem "faraday", "~> 2.9"
+gem "faraday", "~> 2.17"
 
 # Better logging
 gem "rails_semantic_logger", "~> 6.0"
@@ -108,12 +108,12 @@ gem "opentelemetry-sdk", "~> 1.8"
 gem "stackprof", "~> 0.2"
 
 # Heroku dependencies
-gem "rexml", "~> 3.4.2"
+gem "rexml", "~> 3.5.2"
 
 # Helpers
 gem "browser", "~> 6.0"
 gem "meta-tags", "~> 2.23"
-gem "pagy", "~> 43.6"
+gem "pagy", "~> 43.8"
 gem "search_cop", "~> 1.4"
 gem "store_model", "~> 4.6"
 

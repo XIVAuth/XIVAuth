@@ -95,8 +95,8 @@ GEM
     auth-sanitizer (0.2.7)
       version_gem (~> 1.1, >= 1.1.18)
     aws-eventstream (1.4.1)
-    aws-partitions (1.1324.0)
-    aws-sdk-core (3.277.0)
+    aws-partitions (1.1327.0)
+    aws-sdk-core (3.278.1)
       aws-eventstream (~> 1, >= 1.4.1)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
@@ -105,11 +105,11 @@ GEM
       jmespath (~> 1, >= 1.6.1)
       logger
       rexml (~> 3.4, >= 3.4.2)
-    aws-sdk-kms (1.148.0)
-      aws-sdk-core (~> 3, >= 3.277.0)
+    aws-sdk-kms (1.149.0)
+      aws-sdk-core (~> 3, >= 3.278.0)
       aws-sigv4 (~> 1.5)
-    aws-sdk-s3 (1.249.0)
-      aws-sdk-core (~> 3, >= 3.277.0)
+    aws-sdk-s3 (1.250.0)
+      aws-sdk-core (~> 3, >= 3.278.0)
       aws-sdk-kms (~> 1)
       aws-sigv4 (~> 1.5)
     aws-sigv4 (1.12.1)
@@ -161,7 +161,7 @@ GEM
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
     date (3.7.1)
-    debug (1.13.1)
+    debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
     devise (5.0.4)
@@ -200,7 +200,7 @@ GEM
       railties (>= 6.1.0)
     faker (3.8.0)
       i18n (>= 1.8.11, < 2)
-    faraday (2.16.0)
+    faraday (2.17.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
       logger
@@ -274,7 +274,7 @@ GEM
     jmespath (1.7.0)
     jsbundling-rails (1.3.1)
       railties (>= 6.0.0)
-    json (3.3.1)
+    json (3.3.2)
     json-jwt (1.17.2)
       activesupport (>= 4.2)
       aes_key_wrap
@@ -596,7 +596,7 @@ GEM
       opentelemetry-api (~> 1.0)
     orm_adapter (0.5.0)
     ostruct (0.6.3)
-    pagy (43.8.10)
+    pagy (43.8.14)
       json
       uri
       yaml
@@ -710,11 +710,11 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -724,13 +724,13 @@ GEM
     redis-client (0.31.0)
       connection_pool
     redis-prescription (2.6.0)
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.8.0)
       io-console (~> 0.9)
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    rexml (3.4.9)
+    rexml (3.5.2)
     rotp (6.4.0)
     rqrcode (3.2.0)
       chunky_png (~> 1.0)
@@ -783,7 +783,7 @@ GEM
     rubocop-rspec (3.11.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.92)
-    rubocop-rspec_rails (2.33.0)
+    rubocop-rspec_rails (2.34.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.89)
       rubocop-rspec (~> 3.5)
@@ -839,7 +839,7 @@ GEM
       concurrent-ruby (>= 1.2.0)
       redis-prescription (~> 2.2)
       sidekiq (>= 8.0)
-    simplecov (1.3.2)
+    simplecov (1.3.3)
     simplecov-cobertura (4.0.0)
       rexml
       simplecov (~> 1.0)
@@ -929,7 +929,7 @@ PLATFORMS
 
 DEPENDENCIES
   amazing_print
-  aws-sdk-s3 (~> 1.228)
+  aws-sdk-s3 (~> 1.250)
   bootsnap
   brakeman
   browser (~> 6.0)
@@ -948,7 +948,7 @@ DEPENDENCIES
   email_address (~> 0.2)
   factory_bot_rails (~> 6.5)
   faker (~> 3.4)
-  faraday (~> 2.9)
+  faraday (~> 2.17)
   flipper (~> 1.3)
   flipper-active_record (~> 1.3)
   flipper-ui (~> 1.3)
@@ -970,7 +970,7 @@ DEPENDENCIES
   opentelemetry-instrumentation-all (~> 0.80)
   opentelemetry-logs-sdk (~> 0.4)
   opentelemetry-sdk (~> 1.8)
-  pagy (~> 43.6)
+  pagy (~> 43.8)
   pg (~> 1.5)
   postmark-rails (~> 0.22.1)
   premailer-rails (~> 1.12)
@@ -982,7 +982,7 @@ DEPENDENCIES
   rails_cloudflare_turnstile (~> 0.4)
   rails_semantic_logger (~> 6.0)
   redis (~> 6.0)
-  rexml (~> 3.4.2)
+  rexml (~> 3.5.2)
   rqrcode (~> 3.2)
   rspec-rails (~> 8.0)
   rspec_junit_formatter (~> 0.6)
