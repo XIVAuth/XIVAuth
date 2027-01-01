@@ -12,6 +12,11 @@ class ClientApplication::OAuthClient < ApplicationRecord
   validate :validate_internal_scopes, if: :scopes_changed?
   validate :validate_redirect_uris_individually
 
+  # override since we're annoying
+  def self.upgrade_fallback_value(instance, attr, plain_secret)
+    super(instance, attr == :secret ? :client_secret : attr, plain_secret)
+  end
+
   def redirect_uri
     self.redirect_uris.join("\n")
   end

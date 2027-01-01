@@ -4,6 +4,12 @@ class OAuth::AuthorizationsController < Doorkeeper::AuthorizationsController
 
   before_action :set_client_application
 
+  # The out-of-band code page.
+  def show
+    grant = ::OAuth::AccessGrant.by_token(params[:code])
+    @grant = grant if grant && grant.resource_owner == current_resource_owner
+  end
+
   def new
     pre_auth.validate # need to validate first to populate info for preflight
 
@@ -21,9 +27,12 @@ class OAuth::AuthorizationsController < Doorkeeper::AuthorizationsController
   def create
     # Cheat to get around needing client-side JavaScript to submit a DELETE.
     # The actual DELETE method still works, so this is in addition to compliance, at least.
-    (destroy and return) if params["disposition"] == "deny"
+    return destroy if params["disposition"] == "deny"
 
     super
+
+    # Quietly return if authorization has already failed.
+    return if @authorize_response.nil?
 
     token = @authorize_response.auth.token
     if token.respond_to? :permissible_policy
@@ -44,6 +53,14 @@ class OAuth::AuthorizationsController < Doorkeeper::AuthorizationsController
       # FIXME(DEPS): https://github.com/getsentry/sentry-ruby/issues/2842
       resource_owner_id: @authorize_response.issued_token.resource_owner_id
     )
+  end
+
+  # An out-of-band app cannot be told about a denial, so tell the user instead of showing them the error.
+  def destroy
+    return super unless Doorkeeper::OAuth::Helpers::URIChecker.oob_uri?(params[:redirect_uri])
+    return if refuse_invalid_client?(pre_auth)
+
+    render :denied
   end
 
   private def set_client_application

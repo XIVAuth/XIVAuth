@@ -68,10 +68,10 @@ gem "omniauth-twitch", "~> 1.2"
 gem "omniauth_openid_connect", "~> 0.8"
 
 # Outbound OAuth2
-gem "doorkeeper", "~> 5.9.0"
+gem "doorkeeper", "~> 6.0.1"
 gem "doorkeeper-device_authorization_grant",
     github: "XIVAuth/doorkeeper-device_authorization_grant",
-    ref: "f84062469900890461b1f03d9c37960236413321"
+    ref: "fee33bc2cf2fa01396ec3a9d6f95819bb4a7411b"
 
 # Feature flags
 gem "flipper", "~> 1.3"

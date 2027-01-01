@@ -1,5 +1,6 @@
 require "doorkeeper/permissible_policy_cloner"
 require "doorkeeper/grant_data_attacher"
+require "doorkeeper/confidential_pkce_exemption"
 require "resolv"
 
 Doorkeeper.configure do
@@ -538,7 +539,15 @@ Doorkeeper.configure do
   #
   realm "XIVAuth"
 
+  # Out-of-band redirect URIs, for apps that cannot receive a redirect. The user copies the code from our page.
+  allow_oob_redirect_uris true
+
   # Enable PKCE
   force_pkce
   pkce_code_challenge_methods %w[S256]
+end
+
+Rails.application.config.to_prepare do
+  Doorkeeper::OAuth::PreAuthorization.prepend(Doorkeeper::ConfidentialPkceExemption::PreAuthorization)
+  Doorkeeper::OAuth::AuthorizationCodeRequest.prepend(Doorkeeper::ConfidentialPkceExemption::AuthorizationCodeRequest)
 end

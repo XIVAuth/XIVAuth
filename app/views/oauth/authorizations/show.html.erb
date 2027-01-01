@@ -1,7 +1,35 @@
-<header class="page-header">
-  <h1><%= t('.title') %>:</h1>
-</header>
+<div id="oauth-consent-ui">
+  <div class="card-header bg-transparent">
+    <h3 class="text-center pb-2">Authorization Code</h3>
 
-<main role="main">
-  <code id="authorization_code"><%= params[:code] %></code>
-</main>
+    <div class="d-flex justify-content-center pad-2 pb-2 align-self-center align-items-center">
+      <%= image_tag current_user.avatar_url, class: "img-fluid avatar avatar-30 rounded me-2" %>
+      <span>Signed in as <b><%= current_user.display_name %></b></span>
+    </div>
+  </div>
+  <div class="card-body">
+    <main role="main">
+      <p class="text-center">
+        Copy this code and paste it into your app.
+      </p>
+
+      <div class="input-group" data-controller="utilities--copy-code">
+        <input type="text" class="form-control text-center font-monospace" id="authorization_code"
+               value="<%= params[:code] %>" aria-label="Authorization code" readonly
+               data-utilities--copy-code-target="source">
+        <button class="btn btn-outline-secondary" type="button" title="Copy" aria-label="Copy authorization code"
+                data-action="utilities--copy-code#copy" data-utilities--copy-code-target="button">
+          <i class="bi bi-clipboard"></i>
+        </button>
+      </div>
+
+      <% if @grant %>
+        <p class="text-center text-muted small mt-2 mb-0">
+          This code expires at
+          <span data-controller="utilities--hover-dt" data-utilities--hover-dt-ts-value="<%= @grant.expires_at.to_i %>"
+                data-utilities--hover-dt-format-value="timeNoSeconds"><%= @grant.expires_at.strftime("%H:%M %Z") %></span>.
+        </p>
+      <% end %>
+    </main>
+  </div>
+</div>
