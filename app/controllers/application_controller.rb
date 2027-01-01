@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
 
       Sentry.set_user(user_meta)
       OpenTelemetry::Trace.current_span.add_attributes("user.id" => current_user.id)
-      LogContext.add(user: user_meta)
+      SemanticLogger.push_named_tags(user: user_meta)
     end
 
     gon.push({

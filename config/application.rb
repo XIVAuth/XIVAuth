@@ -24,7 +24,6 @@ class Application < Rails::Application
   #
   # config.time_zone = "Central Time (US & Canada)"
   # config.eager_load_paths << Rails.root.join("extras")
-  config.eager_load_paths << Rails.root.join("lib/contextual_logger/log_context")
 
   config.action_controller.include_all_helpers = false
 

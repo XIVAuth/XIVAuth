@@ -50,7 +50,7 @@ class Api::V1::ApiController < ActionController::API
     if current_user.present?
       Sentry.set_user(id: current_user.id, username: current_user.display_name)
       OpenTelemetry::Trace.current_span.add_attributes("user.id" => current_user.id)
-      LogContext.add(user: { id: current_user.id, username: current_user.display_name })
+      SemanticLogger.push_named_tags(user: { id: current_user.id, username: current_user.display_name })
     end
 
     Sentry.set_context("oauth_application", ctx)
@@ -58,7 +58,7 @@ class Api::V1::ApiController < ActionController::API
       "xivauth.oauth.client_id" => ctx[:client_id].to_s,
       "xivauth.oauth.scopes" => ctx[:scopes].to_a.map(&:to_s)
     )
-    LogContext.add(oauth_application: ctx)
+    SemanticLogger.push_named_tags(oauth_application: ctx)
   end
 
   private def set_default_response_format

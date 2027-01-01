@@ -1,5 +1,4 @@
 require "contextual_logger"
-require "contextual_logger/log_context"
 
 class ContextualLogger::Middleware
   def initialize(app)
@@ -7,9 +6,6 @@ class ContextualLogger::Middleware
   end
 
   def call(env)
-    status, headers, response = @app.call(env)
-    LogContext.clear
-
-    [status, headers, response]
+    SemanticLogger::Context.named_tagged({ }) { @app.call(env) }
   end
 end

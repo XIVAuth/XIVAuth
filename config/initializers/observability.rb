@@ -9,29 +9,36 @@ ENV["OTEL_LOGS_EXPORTER"] ||= "none"
 
 sentry_dsn = Rails.application.credentials.dig(:sentry, :dsn, :backend)
 
+service_name = ENV.fetch("OTEL_SERVICE_NAME") { Sidekiq.server? ? "worker" : "web" }
+service_version = ENV["OTEL_SERVICE_VERSION"].presence || EnvironmentInfo.commit_hash
+
+resource_attributes = {
+  "service.namespace" => "xivauth",
+  "service.instance.id" => ENV["RAILWAY_REPLICA_ID"].presence || Socket.gethostname,
+  "deployment.environment.name" => EnvironmentInfo.environment.to_s.downcase,
+  "host.name" => Socket.gethostname
+}
+
 OpenTelemetry::SDK.configure do |c|
   c.logger = SemanticLogger[OpenTelemetry]
-  # service.name is the role (Railway sets "web"/"worker"); service.namespace makes it unique across apps.
-  c.service_name = ENV.fetch("OTEL_SERVICE_NAME") { Sidekiq.server? ? "worker" : "web" }
-  service_version = ENV["OTEL_SERVICE_VERSION"].presence || EnvironmentInfo.commit_hash
+  c.service_name = service_name
   c.service_version = service_version if service_version.present?
-  c.resource = OpenTelemetry::SDK::Resources::Resource.create({
-    "service.namespace" => "xivauth",
-    "service.instance.id" => ENV["RAILWAY_REPLICA_ID"].presence || Socket.gethostname,
-    "deployment.environment.name" => EnvironmentInfo.environment.to_s.downcase,
-    "host.name" => Socket.gethostname,
-    "process.pid" => Process.pid
-  })
+  c.resource = OpenTelemetry::SDK::Resources::Resource.create(resource_attributes.merge("process.pid" => Process.pid))
   c.use_all
+end
 
-  if sentry_dsn.present?
-    dsn = Sentry::DSN.new(sentry_dsn)
-    exporter = OpenTelemetry::Exporter::OTLP::Logs::LogsExporter.new(
-      endpoint: "#{dsn.server}#{dsn.path}/api/#{dsn.project_id}/integration/otlp/v1/logs/",
-      headers: { "X-Sentry-Auth" => dsn.generate_auth_header(client: "xivauth.otlp-logs") }
+if sentry_dsn.present?
+  dsn = Sentry::DSN.new(sentry_dsn)
+
+  SemanticLogger.add_appender(
+    appender: :otlp,
+    endpoint: "#{dsn.server}#{dsn.path}/api/#{dsn.project_id}/integration/otlp/v1/logs/",
+    header: { "X-Sentry-Auth" => dsn.generate_auth_header(client: "xivauth.otlp-logs") },
+    compress: true,
+    resource_attributes: resource_attributes.merge(
+      { "service.name" => service_name, "service.version" => service_version.presence }.compact
     )
-    c.add_log_record_processor(OpenTelemetry::SDK::Logs::Export::BatchLogRecordProcessor.new(exporter))
-  end
+  )
 end
 
 Sentry.init do |config|

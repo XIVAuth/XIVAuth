@@ -1,6 +1,4 @@
 require "active_support/core_ext/integer/time"
-require "contextual_logger/formatters/json_formatter"
-require "contextual_logger/formatters/color_formatter"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -105,10 +103,10 @@ Rails.application.configure do
 
   config.rails_semantic_logger.appenders do |a|
     if ENV["RAILS_LOG_TO_STDOUT"].present?
-      a.add(io: $stdout, formatter: ContextualLogger::Formatters::JsonFormatter.new)
+      a.add(io: $stdout, formatter: :json)
     end
 
-    a.add_console(formatter: ContextualLogger::Formatters::ColorFormatter.new)
+    a.add_console(formatter: :color)
   end
 
   # Do not dump schema after migrations.

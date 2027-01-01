@@ -108,7 +108,7 @@ gem "opentelemetry-sdk", "~> 1.8"
 gem "stackprof", "~> 0.2"
 
 # Heroku dependencies
-gem "rexml", "~> 3.4.2"
+gem "rexml", "~> 3.4"
 
 # Helpers
 gem "browser", "~> 6.0"
