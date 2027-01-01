@@ -12,6 +12,10 @@ module PkiSupport
     @shared_ed25519_key ||= Ed25519::SigningKey.generate
   end
 
+  def self.shared_mldsa_key
+    @shared_mldsa_key ||= OpenSSL::PKey.generate_key("ML-DSA-65")
+  end
+
   def self.shared_ca_cert
     @shared_ca_cert ||=
       begin

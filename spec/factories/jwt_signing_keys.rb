@@ -7,6 +7,12 @@ FactoryBot.define do
       enabled { true }
     end
 
+    factory :jwt_signing_keys_mldsa, class: "JwtSigningKeys::MLDSA" do
+      sequence(:name) { |n| "mldsa_key_#{n}" }
+      enabled { true }
+      private_key { PkiSupport.shared_mldsa_key }
+    end
+
     factory :jwt_signing_keys_ed25519, class: "JwtSigningKeys::Ed25519" do
       sequence(:name) { |n| "ed25519_key_#{n}" }
       enabled { true }

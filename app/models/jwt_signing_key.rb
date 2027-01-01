@@ -1,6 +1,4 @@
 class JwtSigningKey < ApplicationRecord
-  DEFAULT_ALGORITHM = "EdDSA".freeze
-
   encrypts :private_key
 
   validates :name, presence: true
@@ -82,6 +80,14 @@ class JwtSigningKey < ApplicationRecord
       JwtSigningKeys::ECDSA.preferred_key_for_algorithm(algorithm_name)
     when "JWT::JWA::MlDsa"
       JwtSigningKeys::MLDSA.preferred_key_for_algorithm(algorithm_name)
+    end
+  end
+
+  def self.default_algorithm
+    if DateTime.now > Time.new(2027, 02, 01, 00, 00, 00)
+      "ML-DSA-65"
+    else
+      "EdDSA"
     end
   end
 

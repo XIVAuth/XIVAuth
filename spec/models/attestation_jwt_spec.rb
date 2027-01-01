@@ -1,11 +1,15 @@
 require "rails_helper"
 
 RSpec.describe AttestationJwt do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:cutover) { Time.new(2027, 2, 1) }
+
   # Create a default key for tests that rely on automatic key selection
   # Default subject uses HMAC for performance
   subject(:jwt) { described_class.new(algorithm: "HS256", signing_key: hmac_key) }
 
-  let!(:default_key) { FactoryBot.create(:jwt_signing_keys_ed25519) }
+  let!(:default_key) { FactoryBot.create(:jwt_signing_keys_mldsa) }
 
   # Use HMAC for performance in most tests
   let(:hmac_key) { FactoryBot.create(:jwt_signing_keys_hmac) }
@@ -16,8 +20,10 @@ RSpec.describe AttestationJwt do
     subject(:jwt) { described_class.new }
 
     it "creates a new JWT with default parameters" do
+      travel_to(cutover + 1.second)
+
       expect(jwt).to be_valid
-      expect(jwt.algorithm).to eq(JwtSigningKey::DEFAULT_ALGORITHM)
+      expect(jwt.algorithm).to eq("ML-DSA-65")
       expect(jwt.signing_key).to be_present
       expect(jwt.issuer).to eq(ENV.fetch("APP_URL", "https://xivauth.net"))
       expect(jwt.jwt_id).to be_present
@@ -26,6 +32,7 @@ RSpec.describe AttestationJwt do
 
     it "matches the algorithm name case-insensitively" do
       hmac_key
+      FactoryBot.create(:jwt_signing_keys_ed25519)
       expect(described_class.new(algorithm: "hs256").algorithm).to eq("HS256")
       expect(described_class.new(algorithm: "eddsa").algorithm).to eq("EdDSA")
     end
@@ -36,9 +43,6 @@ RSpec.describe AttestationJwt do
     end
 
     it "accepts ML-DSA names without dashes" do
-      skip "ML-DSA is not supported by this OpenSSL" unless JwtSigningKeys::MLDSA.supported?
-
-      JwtSigningKeys::MLDSA.create!(name: "mldsa_test_key", enabled: true)
       expect(described_class.new(algorithm: "mldsa65").algorithm).to eq("ML-DSA-65")
     end
 
@@ -75,6 +79,26 @@ RSpec.describe AttestationJwt do
       expect(jwt.issuer).to eq("https://example.com")
       expect(jwt.subject).to eq("user123")
       expect(jwt.claim_type).to eq("test")
+    end
+  end
+
+  describe "default algorithm cutover" do
+    let!(:ed25519_key) { FactoryBot.create(:jwt_signing_keys_ed25519) }
+
+    it "signs with EdDSA before the cutover" do
+      travel_to(cutover - 1.second)
+      jwt = described_class.new
+
+      expect(jwt.signing_key).to eq(ed25519_key)
+      expect(JWT.decode(jwt.token, nil, false)[1]["alg"]).to eq("EdDSA")
+    end
+
+    it "signs with ML-DSA-65 after the cutover" do
+      travel_to(cutover + 1.second)
+      jwt = described_class.new
+
+      expect(jwt.signing_key).to eq(default_key)
+      expect(JWT.decode(jwt.token, nil, false)[1]["alg"]).to eq("ML-DSA-65")
     end
   end
 
@@ -533,6 +557,7 @@ RSpec.describe AttestationJwt do
     subject(:jwt) { described_class.new }
 
     it "handles missing algorithm gracefully" do
+      travel_to(cutover + 1.second)
       jwt.instance_variable_set(:@algorithm, nil)
 
       # Should still be able to get a signing key

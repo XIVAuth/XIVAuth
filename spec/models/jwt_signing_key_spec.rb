@@ -1,6 +1,21 @@
 require "rails_helper"
 
 RSpec.describe JwtSigningKey do
+  include ActiveSupport::Testing::TimeHelpers
+
+  describe ".default_algorithm" do
+    let(:cutover) { Time.new(2027, 2, 1) }
+
+    it "is EdDSA up to and including the cutover" do
+      travel_to(cutover - 1.second) { expect(described_class.default_algorithm).to eq("EdDSA") }
+      travel_to(cutover) { expect(described_class.default_algorithm).to eq("EdDSA") }
+    end
+
+    it "is ML-DSA-65 after the cutover" do
+      travel_to(cutover + 1.second) { expect(described_class.default_algorithm).to eq("ML-DSA-65") }
+    end
+  end
+
   describe "lifecycle and flags" do
     it "computes expired? correctly" do
       key = FactoryBot.create(:jwt_signing_keys_hmac)

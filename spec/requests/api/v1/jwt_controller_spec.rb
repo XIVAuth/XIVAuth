@@ -131,7 +131,12 @@ RSpec.describe "Api::V1::JwtController" do
     end
 
     it "does not accept HS256 algorithms for an RSA key" do
-      token = JWT.encode({ data: "test" }, rsa_key.public_key.to_s, "HS256", kid: rsa_key.name)
+      # HACK: the JWT gem doesn't allow us to do this, so we'll make one by hand.
+      signing_input = [{ alg: "HS256", kid: rsa_key.name }, { data: "test" }]
+                      .map { |part| Base64.urlsafe_encode64(part.to_json, padding: false) }
+                      .join(".")
+      signature = OpenSSL::HMAC.digest("SHA256", rsa_key.public_key.to_s, signing_input)
+      token = "#{signing_input}.#{Base64.urlsafe_encode64(signature, padding: false)}"
 
       post api_v1_jwt_verify_path, params: { token: token }, headers: { Authorization: bearer_token }
 

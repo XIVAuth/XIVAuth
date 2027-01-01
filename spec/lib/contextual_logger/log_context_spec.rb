@@ -2,6 +2,7 @@ require "rails_helper"
 require "contextual_logger/log_context"
 
 RSpec.describe LogContext do
+  before { LogContext.clear }
   after { LogContext.clear }
 
   it "adds and merges context" do

@@ -48,7 +48,7 @@ class AttestationJwt
   # Set the default algorithm and signing key when creating a new JWT
   private def set_default_parameters
     # Only set if not already set
-    self.algorithm = JwtSigningKey::DEFAULT_ALGORITHM if algorithm.blank?
+    self.algorithm = JwtSigningKey.default_algorithm if algorithm.blank?
 
     self.signing_key = JwtSigningKey.preferred_key_for_algorithm(algorithm) if @signing_key.blank?
 

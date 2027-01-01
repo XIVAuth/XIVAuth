@@ -13,7 +13,7 @@ RSpec.describe "db:encryption:rotate" do # rubocop:disable RSpec/DescribeClass
 
   it "re-encrypts values so they decrypt with only the new primary key" do
     key = ActiveRecord::Encryption.with_encryption_context(encryptor: encryptor, key_provider: old_keys) do
-      FactoryBot.create(:jwt_signing_keys_ed25519)
+      FactoryBot.create(:jwt_signing_keys_mldsa)
     end
     plaintext = encryptor.decrypt(key.ciphertext_for(:private_key), key_provider: old_keys)
 
